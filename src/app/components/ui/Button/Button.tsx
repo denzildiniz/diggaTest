@@ -15,7 +15,7 @@ export default function Button({
   ...rest
 }: ButtonProps): JSX.Element {
   const baseStyles =
-    "inline-flex items-center justify-center text-[16px] leading-[150%] font-medium px-[22px] py-[8px] rounded-[88px] transition-all duration-200 focus:outline-none cursor-pointer";
+    "inline-flex items-center justify-center whitespace-nowrap text-[16px] leading-[150%] font-medium px-[22px] py-[8px] rounded-[88px] transition-all duration-200 focus:outline-none cursor-pointer";
 
   const variants: Record<ButtonVariant, string> = {
     filled:

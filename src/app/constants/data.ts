@@ -1,4 +1,4 @@
-import { CarouselItem, Category, FlipCardType, FooterColumn, HeroSlide, OrganizerType, SocialLink, TestimonialType, TrendingShow } from "@/app/types";
+import { CarouselItem, Category, FlipCardType, FooterColumn, HeroSlide, OrganizerType, SlideData, SocialLink, TestimonialType, TrendingShow } from "@/app/types";
 
 export const categories: Category[] = [
   { id: "concert", label: "Concert" },
@@ -273,37 +273,40 @@ export const socialLinks: SocialLink[] = [
 ];
 
 // heroData.ts
-export const heroCarouselData = [
+export const slidesData: SlideData[] = [
   {
+    id: 1,
+    image: "/assets/hero_one.svg",
     title: "Björn Gustafsson Live!",
-    subtitle: "Sat 13th Sep, 19:30–21:30 · Malmö",
-    cta: "Book Now",
+    date: "Sat 13th Sep · 19:30–21:30",
+    location: "Moriska Paviljongen, Norra Parkgatan 2, Malmö",
+  },
+  {
+    id: 2,
+    image: "/assets/midnight.svg",
+    title: "Midnight Echoes",
+    date: "Fri 20th Sep · 20:00",
+    location: "Annexet, Stockholm",
+  },
+  {
+    id: 3,
+    image: "/assets/howlers.svg",
+    title: "The Howlers",
+    date: "Sat 28th Sep · 21:00",
+    location: "Pustervik, Göteborg",
+  },
+  {
+    id: 4,
     image: "/assets/hellacopters.svg",
+    title: "The Hellacopters",
+    date: "Fri 4th Oct · 19:00",
+    location: "Cirkus, Stockholm",
   },
   {
-    title: "Rock Legends Night",
-    subtitle: "Live concert experience",
-    cta: "Get Tickets",
-    image: "/assets/rebels.svg",
-  },
-  {
-    title: "Jazz & Wine Evening",
-    subtitle: "Smooth vibes all night",
-    cta: "Reserve",
-    image: "/assets/neon.svg",
-  },
-  {
-    title: "Stand-up Comedy Fest",
-    subtitle: "Laugh out loud",
-    cta: "Join Now",
-    image: "/assets/rebels.svg",
-  },
-  {
-    title: "Classical Orchestra",
-    subtitle: "Symphony under the stars",
-    cta: "Explore",
-    image: "/assets/hellacopters.svg",
+    id: 5,
+    image: "/assets/echoes.svg",
+    title: "Echoes of Rock",
+    date: "Sat 11th Oct · 20:30",
+    location: "Kulturbolaget, Malmö",
   },
 ];
-
-

@@ -7,7 +7,7 @@ const PlaceholderCard: React.FC = () => {
         <Button className="rounded-full bg-white border border-white px-3 py-2 text-sm leading-[150%] font-medium text-black">
           Top Shows
         </Button>
-        <Button  variant="outlined" className="rounded-full border border-white/30 px-3 py-2 text-sm font-normal leading-[150%] text-white/60">
+        <Button  variant="outlined" className="rounded-full border border-white/30 px-3 py-2 text-sm font-normal leading-[150%] text-white/60 hover:bg-white">
           Upcoming
         </Button>
       </div>

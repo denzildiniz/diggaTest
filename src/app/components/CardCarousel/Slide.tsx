@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { CarouselItem } from "@/app/types";
+import Button from "../ui/Button";
 
 interface SlideProps {
   data: CarouselItem[];
@@ -81,7 +82,7 @@ export const Slide: React.FC<SlideProps> = React.memo(function Slide({
           <h3 className="text-[32px] font-medium leading-[150%]">
             {item.name}
           </h3>
-          <button className="cta">View more</button>
+          <Button variant="outlined" className="border-white text-white hover:bg-white">View more</Button>
         </div>
       )}
     </div>

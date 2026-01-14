@@ -72,12 +72,27 @@ export interface BadgeProps {
   className?: string;
 }
 
-export interface HeroSlideProps {
-  item: {
-    title: string;
-    subtitle: string;
-    date: string;
-    location: string;
-    image: string;
-  };
+export interface SlideData {
+  id: number;
+  image: string;
+  title: string;
+  date: string;
+  location: string;
+}
+
+export interface SlideProps {
+  slide: SlideData;
+  width: number | string;
+  height: number;
+  isActive: boolean;
+}
+
+export interface SlideTransform {
+  x?: number;
+  y?: number;
+  zIndex?: number;
+  skewY?: number;
+  width?: number | string;
+  height?: number;
+  hidden?: boolean;
 }

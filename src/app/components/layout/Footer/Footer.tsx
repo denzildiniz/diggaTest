@@ -74,10 +74,10 @@ const Footer: React.FC = () => {
                 </Button>
               </div>
 
-              <label className="mt-3 flex items-center gap-2 text-sm font-normal leading-[150%] text-white/60">
+              <label className="mt-3 flex items-center gap-2 text-sm font-normal leading-[150%] text-white/60 cursor-pointer">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 appearance-none rounded-sm border border-white/30 bg-white/10 checked:border-[#E5492A] checked:bg-[#E5492A] focus:outline-none"
+                  className="h-4 w-4 appearance-none rounded-sm border border-white/30 bg-white/10 checked:border-[#E5492A] checked:bg-[#E5492A] focus:outline-none cursor-pointer"
                 />
                 I agree to receive marketing emails from Digga
               </label>

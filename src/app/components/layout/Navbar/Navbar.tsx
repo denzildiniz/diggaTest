@@ -6,6 +6,7 @@ import Link from "next/link";
 import { categories, trendingShows } from "@/app/constants/data";
 import { Category, TrendingShow } from "@/app/types";
 import Button from "@/app/components/ui/Button";
+import { useLockBodyScroll } from "@/app/hooks/useLockBodyScroll";
 
 const SCROLL_OFFSET = 180;
 
@@ -20,8 +21,31 @@ export default function Navbar(): JSX.Element {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  const toggleMenu = () => setIsOpen((p) => !p);
+  useLockBodyScroll(showSearchOverlay);
+
+  /* ================= FIXED STATE LOGIC ================= */
+
+  const toggleMenu = () => {
+    setIsOpen((prev) => {
+      const next = !prev;
+
+      // If opening mobile menu → close search overlay
+      if (next) {
+        setShowSearchOverlay(false);
+      }
+
+      return next;
+    });
+  };
+
   const closeOverlay = () => setShowSearchOverlay(false);
+
+  const handleSearchFocus = () => {
+    setShowSearchOverlay(true);
+    setIsOpen(false); // close mobile menu if open
+  };
+
+  /* ==================================================== */
 
   const handleResultClick = (title: string) => {
     setSearchValue(title);
@@ -70,7 +94,6 @@ export default function Navbar(): JSX.Element {
           display: none;
         }
 
-        /* Primary hover using CSS variable */
         .hover-primary:hover {
           color: var(--color-primary);
         }
@@ -81,7 +104,7 @@ export default function Navbar(): JSX.Element {
         }
       `}</style>
 
-      <div className="h-[88px]" />
+      <div className="h-8 md:h-11" />
 
       {/* =================== NAV =================== */}
       <nav
@@ -89,18 +112,18 @@ export default function Navbar(): JSX.Element {
           isScrolled ? "bg-black/60 backdrop-blur-md shadow-lg" : "bg-black"
         }`}
       >
-        <div className="max-w-[1240px] mx-auto px-[20px] flex justify-between items-center">
+        <div className="max-w-[1240px] mx-auto px-[20px] flex justify-between items-center gap-3">
           {/* LEFT */}
-          <div className="flex items-center gap-8 w-full lg:w-auto max-w-[653px]">
+          <div className="flex items-center gap-4 md:gap-8 w-full lg:w-auto max-w-[653px]">
             <Link href="/">
               <Image src="/assets/logo.svg" alt="Logo" width={77} height={40} />
             </Link>
 
-            <div className="relative flex-1 max-w-[400px]">
+            <div className="relative flex-1 max-w-[400px] w-full md:w-[400px]">
               <input
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
-                onFocus={() => setShowSearchOverlay(true)}
+                onFocus={handleSearchFocus}
                 placeholder="Search for events"
                 className="text-base w-full h-10 bg-[#E6E6E6]/10 text-white/70 placeholder-white/70 pl-10 pr-4 rounded-md focus:outline-none"
               />
@@ -126,11 +149,11 @@ export default function Navbar(): JSX.Element {
 
           {/* RIGHT – DESKTOP */}
           <div className="hidden lg:flex items-center gap-8">
-            <div className="flex gap-10">
-              <Link href="/about" className="hover-primary">
+            <div className="flex md:gap-4 lg:gap-10">
+              <Link href="/" className="hover-primary">
                 About
               </Link>
-              <Link href="/organizers" className="hover-primary">
+              <Link href="/" className="hover-primary">
                 Organizers
               </Link>
             </div>
@@ -167,10 +190,10 @@ export default function Navbar(): JSX.Element {
           <div className="lg:hidden mt-4 border-t border-gray-800">
             <div className="max-w-[1200px] mx-auto px-4 py-6 flex flex-col gap-6">
               <div className="flex flex-col gap-4">
-                <Link href="/about" className="hover-primary text-lg">
+                <Link href="/" className="hover-primary text-lg">
                   About
                 </Link>
-                <Link href="/organizers" className="hover-primary text-lg">
+                <Link href="/" className="hover-primary text-lg">
                   Organizers
                 </Link>
               </div>
@@ -195,7 +218,7 @@ export default function Navbar(): JSX.Element {
             onClick={closeOverlay}
           />
 
-          <div className="fixed top-[148px] left-0 right-0 bottom-0 z-50 pointer-events-none">
+          <div className="fixed top-24 md:top-32 left-0 right-0 bottom-0 z-50 pointer-events-none">
             <div className="max-w-[800px] mx-auto px-[20px] h-full pointer-events-auto flex flex-col">
               {/* ================= Categories ================= */}
               <div className="py-6">
@@ -224,7 +247,7 @@ export default function Navbar(): JSX.Element {
                         key={cat.id}
                         variant="outlined"
                         onClick={() => handleCategoryClick(cat.label)}
-                        className="rounded-full px-4 py-1.5 text-sm text-white border-white/40 bg-transparent whitespace-nowrap hover-primary-bg transition"
+                        className="rounded-full px-4 py-1.5 text-sm text-white border-white/40 bg-transparent whitespace-nowrap transition hover:bg-white"
                       >
                         {cat.label}
                       </Button>

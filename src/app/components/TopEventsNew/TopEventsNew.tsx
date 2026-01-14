@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { Heart, Clock, MapPin, Tag } from "lucide-react";
+import { Heart, Tag } from "lucide-react";
 import { eventsCardData } from "@/app/constants/data";
 import Badge from "../ui/Badge";
 import { BadgeVariant } from "@/app/types";
@@ -17,6 +17,11 @@ const TAG_TO_VARIANT: Record<string, BadgeVariant> = {
 
 export default function TopEventsNew() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [likedMap, setLikedMap] = useState<Record<string, boolean>>({});
+
+  const toggleLike = (id: string) => {
+    setLikedMap(prev => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const handleCardHover = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = e.currentTarget;
@@ -40,10 +45,6 @@ export default function TopEventsNew() {
     }, 200);
   };
 
-  const handleCardFocus = (e: React.FocusEvent<HTMLDivElement>) => {
-    handleCardHover(e as any);
-  };
-
   return (
     <section className="bg-black text-white py-12">
       <div className="max-w-7xl mx-auto px-4">
@@ -53,17 +54,15 @@ export default function TopEventsNew() {
           ref={scrollRef}
           className="flex gap-6 pb-4 overflow-x-auto overflow-y-visible no-scrollbar scroll-smooth overscroll-x-contain"
         >
-          {eventsCardData.map((event) => (
+          {eventsCardData.map(event => (
             <div
               key={event.id}
               tabIndex={0}
               onMouseEnter={handleCardHover}
-              onFocus={handleCardFocus}
-              className="relative min-w-[285px] h-[460px] focus-within:z-30 hover:z-30 transition-all duration-300"
+              className="relative min-w-[285px] h-[460px] transition-all duration-300 hover:z-30 focus:outline-none"
             >
               {/* CARD CONTAINER */}
-              <div className="absolute inset-0 rounded-2xl overflow-hidden z-10 group transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-30 focus-within:z-30 w-[285px] hover:w-[500px] focus-within:w-[500px] origin-left ">
-
+              <div className="absolute inset-0 rounded-2xl overflow-hidden z-10 group transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] w-[285px] hover:w-[500px] hover:z-30 origin-left">
                 {/* IMAGE */}
                 <Image
                   src={event.image}
@@ -78,11 +77,23 @@ export default function TopEventsNew() {
                   <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black via-black/70 to-transparent" />
                 </div>
 
+                {/* LIKE BUTTON */}
                 <button
-                  className="absolute top-4 right-4 z-20 text-[var(--color-primary)] transition-transform hover:scale-110"
+                  onClick={e => {
+                    e.stopPropagation();
+                    toggleLike(event.id);
+                  }}
+                  className="absolute top-4 right-4 p-2 z-20 text-[var(--color-primary)] transition-transform hover:scale-110"
                   aria-label="Add to favorites"
                 >
-                  <Heart size={20} />
+                  <Heart
+                    size={20}
+                    className={
+                      likedMap[event.id]
+                        ? "fill-[var(--color-primary)] text-[var(--color-primary)]"
+                        : "text-[var(--color-primary)]"
+                    }
+                  />
                 </button>
 
                 {/* BADGE */}
@@ -94,21 +105,20 @@ export default function TopEventsNew() {
 
                 {/* CONTENT WRAPPER */}
                 <div className="absolute inset-x-0 bottom-0 z-20 p-4 translate-y-[180px] group-hover:translate-y-0 transition-all duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] bg-transparent group-hover:bg-gradient-to-t group-hover:from-[#1a1a1a] group-hover:from-[0%] group-hover:via-[#1a1a1a] group-hover:via-[80%] group-hover:to-transparent group-hover:to-[100%]">
-
                   <h3 className="text-2xl leading-[150%] font-medium mb-1">
                     {event.title}
                   </h3>
 
                   <div className="text-sm text-gray-300 space-y-1 mb-1">
                     <div className="flex items-center gap-2">
-                      <Clock size={14} />
+                      <Image src="/assets/alarm.svg" alt="Alarm" width={16} height={16} />
                       <span className="text-base leading-[150%] font-normal text-white/70">
                         {event.date}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <MapPin size={14} />
+                      <Image src="/assets/location_on.svg" alt="Location" width={16} height={16} />
                       <span className="text-base leading-[150%] font-normal text-white/70 block">
                         <span className="group-hover:hidden">
                           {event.location.split(" ")[0]}...
@@ -120,7 +130,7 @@ export default function TopEventsNew() {
                     </div>
                   </div>
 
-                  <div className="pointer-events-none opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-700 delay-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <div className="pointer-events-none h-[202px] group-hover:h-auto opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-700 delay-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
                     <p className="text-base text-white/70 mb-4">
                       {event.description}
                     </p>
@@ -136,7 +146,6 @@ export default function TopEventsNew() {
                       </Button>
                     </div>
                   </div>
-
                 </div>
               </div>
             </div>
